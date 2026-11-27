@@ -5,6 +5,7 @@ import {GameOptions} from '../game/GameOptions';
 import {GameId, ParticipantId} from '../../common/Types';
 import {SerializedGame} from '../SerializedGame';
 import {Session, SessionId} from '../auth/Session';
+import {LastGameModel} from '../../common/models/LastGameModel';
 
 // Operation names that get routed to `maintenanceLatency` instead of `operationLatency`. These are
 // batch/background jobs (purge, compress) that run on a much longer timescale than a typical
@@ -158,5 +159,9 @@ export class MetricsDelegate implements IDatabase {
 
   deleteExpiredSessions(): Promise<number> {
     return withDatabaseMetrics('deleteExpiredSessions', () => this.delegate.deleteExpiredSessions());
+  }
+
+  getCompletedGames(limit: number): Promise<Array<LastGameModel>> {
+    return withDatabaseMetrics('getCompletedGames', () => this.delegate.getCompletedGames?.(limit) ?? Promise.resolve([]));
   }
 }

@@ -3,6 +3,7 @@ import {GameOptions} from '../game/GameOptions';
 import {GameId, ParticipantId} from '../../common/Types';
 import {SerializedGame} from '../SerializedGame';
 import {Session, SessionId} from '../auth/Session';
+import {LastGameModel} from '../../common/models/LastGameModel';
 
 export type GameIdLedger = {gameId: GameId, participantIds: Array<ParticipantId>}
 
@@ -140,4 +141,11 @@ export interface IDatabase {
      * Remove every expired session, returning how many were removed.
      */
     deleteExpiredSessions(): Promise<number>;
+
+    /**
+     * Returns the most recently completed multiplayer games, newest first, at most `limit` of them.
+     *
+     * Optional. Only {@link SQLite} implements it.
+     */
+    getCompletedGames?(limit: number): Promise<Array<LastGameModel>>;
 }

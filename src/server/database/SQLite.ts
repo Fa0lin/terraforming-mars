@@ -11,6 +11,8 @@ import {daysAgoToSeconds} from './utils';
 import {MultiMap} from 'mnemonist';
 import {Session, SessionId} from '../auth/Session';
 import {toID} from '../../common/utils/utils';
+import {LastGameModel} from '../../common/models/LastGameModel';
+import {selectCompletedGames} from './SQLiteCompletedGames';
 
 export const IN_MEMORY_SQLITE_PATH = ':memory:';
 
@@ -259,6 +261,10 @@ export class SQLite implements IDatabase {
       result.push({gameId, participantIds});
     });
     return result;
+  }
+
+  public getCompletedGames(limit: number): Promise<Array<LastGameModel>> {
+    return Promise.resolve(selectCompletedGames(this.db, limit));
   }
 
   public async createSession(session: Session): Promise<void> {

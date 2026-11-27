@@ -8,6 +8,7 @@ export const paths = {
   API_GAMES: 'api/games',
   API_HEAP_SNAPSHOT: 'api/heapsnapshot',
   API_IPS: 'api/ips',
+  API_LAST_GAMES: 'api/lastgames',
   API_METRICS: 'api/metrics',
   API_LOGOUT: 'api/logout',
   API_PLAYER: 'api/player',
