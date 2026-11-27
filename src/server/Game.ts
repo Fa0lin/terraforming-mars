@@ -1706,6 +1706,10 @@ export class Game implements IGame, Logger {
     if (this.createdTime.getTime() === 0) {
       return 0;
     }
+    // Only PostgreSQL purges games when MAX_GAME_DAYS is not set.
+    if (process.env.MAX_GAME_DAYS === undefined && process.env.POSTGRES_HOST === undefined) {
+      return 0;
+    }
     const days = stringToNumber(process.env.MAX_GAME_DAYS, 10);
     return addDays(this.createdTime, days).getTime();
   }
