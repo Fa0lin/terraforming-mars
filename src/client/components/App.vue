@@ -36,6 +36,7 @@
       <GamesOverview
         v-else-if="screen === 'games-overview'"
       />
+      <LastGames v-else-if="screen === 'last-games'" />
       <CardList v-else-if="screen === 'cards'" />
       <AdminHome v-else-if="screen === 'admin'" />
       <LoginHome v-else-if="screen === 'login-home'" />
@@ -58,6 +59,7 @@ const GameEnd = defineAsyncComponent(() => import('@/client/components/GameEnd.v
 const GameHome = defineAsyncComponent(() => import('@/client/components/GameHome.vue'));
 const GamesOverview = defineAsyncComponent(() => import('@/client/components/GamesOverview.vue'));
 const Help = defineAsyncComponent(() => import('@/client/components/help/Help.vue'));
+const LastGames = defineAsyncComponent(() => import('@/client/components/LastGames.vue'));
 const LoginHome = defineAsyncComponent(() => import('@/client/components/auth/LoginHome.vue'));
 const LoadGameForm = defineAsyncComponent(() => import('@/client/components/LoadGameForm.vue'));
 const PlayerHome = defineAsyncComponent(() => import('@/client/components/PlayerHome.vue'));
@@ -81,6 +83,7 @@ type Screen = 'admin' |
             'game-home' |
             'games-overview' |
             'help' |
+            'last-games' |
             'load' |
             'login-home' |
             'player-home' |
@@ -142,6 +145,7 @@ export default defineComponent({
     SpectatorHome,
     GameEnd,
     GamesOverview,
+    LastGames,
     CardList,
     Help,
     AdminHome,
@@ -290,6 +294,8 @@ export default defineComponent({
         });
     } else if (currentPathname === paths.GAMES_OVERVIEW) {
       app.screen = 'games-overview';
+    } else if (currentPathname === paths.LAST_GAMES) {
+      app.screen = 'last-games';
     } else if (currentPathname === paths.NEW_GAME) {
       app.screen = 'create-game-form';
     } else if (currentPathname === paths.LOAD) {

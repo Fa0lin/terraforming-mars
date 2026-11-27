@@ -6,12 +6,12 @@
         <div class="start-screen-title-bottom">MARS</div>
       </div>
       <a class="start-screen-link start-screen-link--new-game" href="new-game" v-i18n>New game</a>
+      <a class="start-screen-link" href="last-games" v-i18n>Last games</a>
       <a class="start-screen-link start-screen-link--how-to-play" href="https://github.com/terraforming-mars/terraforming-mars/wiki/Rulebooks" target="_blank" v-i18n>How to Play</a>
       <a class="start-screen-link start-screen-link--cards-list" href="cards" target="_blank" v-i18n>Cards list</a>
       <a class="start-screen-link start-screen-link--board-game" href="https://boardgamegeek.com/boardgame/167791/terraforming-mars" target="_blank" v-i18n>Board game</a>
       <a class="start-screen-link start-screen-link--about" href="https://github.com/terraforming-mars/terraforming-mars#README" target="_blank" v-i18n>About us</a>
       <a class="start-screen-link start-screen-link--changelog" href="https://github.com/terraforming-mars/terraforming-mars/wiki/Changelog" target="_blank" v-i18n>Whats new?</a>
-      <a class="start-screen-link start-screen-link--chat" :href="DISCORD_INVITE" target="_blank" v-i18n>Join us on Discord</a>
       <div class="start-screen-header start-screen-link--languages">
         <LanguageSwitcher />
         <div class="start-screen-version-cont">
@@ -40,7 +40,6 @@ import LanguageIcon from '@/client/components/LanguageIcon.vue';
 import PreferencesIcon from '@/client/components/PreferencesIcon.vue';
 
 import raw_settings from '@/genfiles/settings.json';
-import * as constants from '@/common/constants';
 
 const previousViewport = ref('');
 
@@ -64,6 +63,27 @@ onBeforeUnmount(() => {
     .querySelector('meta[name="viewport"]')
     ?.setAttribute('content', previousViewport.value);
 });
-
-const DISCORD_INVITE = constants.DISCORD_INVITE;
 </script>
+
+<style scoped lang="less">
+// Each button shows the next planet of the shared picture, by its place in the list. This takes over
+// from the per-button positions in start_screen.less, so the planets stay in order when a button is
+// added or removed.
+.start-screen-links > .start-screen-link {
+  each(range(7), {
+    &:nth-of-type(@{value}) {
+      background-position: 0 (@value * -90px);
+    }
+  });
+}
+
+@media only screen and (max-width: 1023px) {
+  .start-screen-links > .start-screen-link {
+    each(range(7), {
+      &:nth-of-type(@{value}) {
+        background-position: 0 (@value * 12.5%);
+      }
+    });
+  }
+}
+</style>
