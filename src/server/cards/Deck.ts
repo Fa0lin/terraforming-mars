@@ -36,9 +36,11 @@ export class Deck<T extends Named<N>, N extends string = CardName> {
     this.drawPile.push(...copy);
   }
 
-  public draw(logger: Logger, source: 'top' | 'bottom' = 'top'): T | undefined {
+  public draw(logger: Logger & {blockUndo?(): void}, source: 'top' | 'bottom' = 'top'): T | undefined {
     // Shuffle only when a draw finds the pile empty, so cards discarded after the last draw join the new deck.
     this.shuffleIfNecessary(logger);
+    // A drawn card is hidden information revealed. When `logger` is the game, it stops the action being undone.
+    logger.blockUndo?.();
     return source === 'top' ? this.drawPile.pop() : this.drawPile.shift();
   }
 

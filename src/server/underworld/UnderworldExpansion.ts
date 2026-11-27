@@ -599,6 +599,7 @@ export class UnderworldExpansion {
 
   public static drawExcavationToken(game: IGame): UndergroundResourceToken {
     validateUnderworldExpansion(game);
+    game.blockUndo();
     const token = game.underworldData?.tokens.pop();
     if (token === undefined) {
       throw new Error('No underground tokens');

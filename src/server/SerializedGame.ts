@@ -76,6 +76,7 @@ export type SerializedGame = {
     temperature: number;
     tradeEmbargo?: boolean;
     turmoil?: SerializedTurmoil;
+    undoBlocked?: boolean;
     undoCount: number;
     underworldData: UnderworldData;
     venusScaleLevel: number;

@@ -39,6 +39,7 @@ export class PoliticalUprising extends PreludeCard implements IProjectCard {
     const turmoilCardNames = CardManifest.keys(TURMOIL_CARD_MANIFEST.projectCards);
 
     const projectDeck = player.game.projectDeck;
+    player.game.blockUndo();
     // Then find the first card in the deck that matches one of those names.
     let drawnCard = projectDeck.drawPile.find((card) => turmoilCardNames.includes(card.name));
 

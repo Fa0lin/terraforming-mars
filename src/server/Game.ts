@@ -122,6 +122,7 @@ export class Game implements IGame, Logger {
   public gameAge: number = 0; // Each log event increases it
   public gameLog: Array<LogMessage> = createGameLog();
   public undoCount: number = 0; // Each undo increases it
+  public undoBlocked: boolean = false;
   public inputsThisRound = 0;
   public resettable: boolean = false;
   public globalsPerGeneration: Array<Partial<Record<GlobalParameter, number>>> = [];
@@ -472,6 +473,10 @@ export class Game implements IGame, Logger {
     GameLoader.getInstance().saveGame(this);
   }
 
+  public blockUndo(): void {
+    this.undoBlocked = true;
+  }
+
   public serialize(): SerializedGame {
     const result: SerializedGame = {
       activePlayer: this.activePlayer.id,
@@ -519,6 +524,7 @@ export class Game implements IGame, Logger {
       temperature: this.temperature,
       tradeEmbargo: this.tradeEmbargo,
       underworldData: this.underworldData,
+      undoBlocked: this.undoBlocked,
       undoCount: this.undoCount,
       venusScaleLevel: this.venusScaleLevel,
       verminInEffect: this.verminInEffect,
@@ -1818,6 +1824,7 @@ export class Game implements IGame, Logger {
     game.phase = d.phase;
     game.oxygenLevel = d.oxygenLevel;
     game.undoCount = d.undoCount ?? 0;
+    game.undoBlocked = d.undoBlocked ?? false;
     game.temperature = d.temperature;
     game.venusScaleLevel = d.venusScaleLevel;
     game.activePlayer = game.getPlayerById(d.activePlayer);

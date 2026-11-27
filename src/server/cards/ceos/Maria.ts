@@ -32,6 +32,7 @@ export class Maria extends CeoCard {
     const count = Math.min(game.discardedColonies.length, player.game.generation);
     const availableColonies = game.discardedColonies.slice();
     inplaceShuffle(availableColonies, game.rng);
+    game.blockUndo();
 
     this.isDisabled = true;
     ColoniesHandler.addColonyTile(player, {

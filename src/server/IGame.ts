@@ -58,6 +58,14 @@ export interface IGame extends Logger {
   gameAge: number; // Each log event increases it
   gameLog: Array<LogMessage>;
   undoCount: number; // Each undo increases it
+  /**
+   * True when hidden information, like a drawn card, has been revealed since the active player's action began.
+   *
+   * That action cannot be undone, because the player would keep what they learned.
+   */
+  undoBlocked: boolean;
+  /** Prevents the current action from being undone. Call it whenever hidden information is revealed. */
+  blockUndo(): void;
   inputsThisRound: number;
   resettable: boolean;
   generation: number;

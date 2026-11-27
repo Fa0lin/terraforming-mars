@@ -1546,6 +1546,7 @@ export class Player implements IPlayer {
           orOptions.options.push(this.passOption());
         }
 
+        game.undoBlocked = false;
         this.setWaitingFor(orOptions, () => game.drainQueue(() => {
           this.timer.rebate(constants.BONUS_SECONDS_PER_ACTION * 1000);
           // All of the corporations' first actions together make one action.
@@ -1559,6 +1560,8 @@ export class Player implements IPlayer {
       }
 
       const actions = this.getActions();
+      // The menu has settled whether the last action can be undone. The next action starts unblocked.
+      game.undoBlocked = false;
       // Head Start's actions are not optional, so one is only lost when there is nothing to do.
       if (headStartIsInEffect && actions.options.length === 0) {
         game.log('${0} had no action to take for Head Start', (b) => b.player(this));
@@ -1721,8 +1724,8 @@ export class Player implements IPlayer {
       action.options.push(sellPatents.action(this));
     }
 
-    // Propose undo action only if you have done one action this turn
-    if (this.actionsTakenThisRound > 0 && this.game.gameOptions.undoOption && !headStartInEffect) {
+    // Propose undo action only if you have done one action this turn, and it revealed nothing hidden.
+    if (this.actionsTakenThisRound > 0 && this.game.gameOptions.undoOption && !this.game.undoBlocked && !headStartInEffect) {
       action.options.push(new UndoActionOption());
     }
 

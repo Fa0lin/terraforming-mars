@@ -51,6 +51,7 @@ export class Asimov extends CeoCard {
     const awardCount = Math.max(1, 10 - game.generation);
     const validAwards = this.getValidAwards(player);
     inplaceShuffle(validAwards, UnseededRandom.INSTANCE);
+    game.blockUndo();
 
     const freeAward = new OrOptions()
       .setTitle('Select award to put into play and fund')
