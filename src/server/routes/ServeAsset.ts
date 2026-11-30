@@ -20,6 +20,12 @@ const FIXED_FILES: ReadonlyArray<string> = [
   'assets/Prototype-ru.ttf',
   'assets/Prototype-pl.ttf',
   'assets/futureforces.ttf',
+  'assets/fonts/ubuntu/ubuntu-cyrillic-400-normal.woff2',
+  'assets/fonts/ubuntu/ubuntu-cyrillic-ext-400-normal.woff2',
+  'assets/fonts/ubuntu/ubuntu-greek-400-normal.woff2',
+  'assets/fonts/ubuntu/ubuntu-greek-ext-400-normal.woff2',
+  'assets/fonts/ubuntu/ubuntu-latin-400-normal.woff2',
+  'assets/fonts/ubuntu/ubuntu-latin-ext-400-normal.woff2',
 ];
 
 export class FileAPI {
