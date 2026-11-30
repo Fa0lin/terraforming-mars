@@ -1,0 +1,34 @@
+# Docker reads this file instead of .dockerignore when it builds "Dockerfile".
+# It keeps local and generated files out of the image build.
+
+# --- same entries as upstream .dockerignore ---
+.github
+.dockerignore
+Dockerfile
+*.md
+.nvmrc
+LICENSE
+tests
+.gitignore
+.gitattributes
+.env.sample
+.eslintrc.js
+docker-compose.yml
+
+# --- additions ---
+Dockerfile.dockerignore
+selfhost
+node_modules
+build
+dist
+db
+src/genfiles
+assets/locales
+.env
+*.pem
+*.log
+local
+.claude
+.vscode
+.idea
+*.code-workspace
