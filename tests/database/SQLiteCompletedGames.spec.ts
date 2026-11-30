@@ -40,7 +40,7 @@ describe('SQLite.getCompletedGames', () => {
 
   /** Saves a game twice, as a played game has at least a first and a last save. */
   async function saveGame(gameId: GameId, players: Array<TestPlayer>, spectatorId: SpectatorId = 's-spectator'): Promise<Game> {
-    const game = Game.newInstance(gameId, players, players[0], spectatorId);
+    const game = Game.newInstance(gameId, players, players[0].id, spectatorId);
     await db.saveGame(game);
     await db.saveGame(game);
     return game;
