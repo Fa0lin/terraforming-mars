@@ -77,11 +77,13 @@ PLATFORM=linux/amd64 IMAGE=tm-test SAVE=0 bash selfhost/build-image.sh
 The app needs no internet access. It listens on port 8080 inside the container and must sit at
 the root of its own hostname, for example `https://terraformingmars.example.com`.
 
-1. Make the database folder next to the compose file. The app runs as user 100, group 65533.
+1. Make the database folder next to the compose file. The container runs as user and group 65531
+   (set in step 4), a number that should belong to no account on the server: `getent passwd 65531`
+   prints nothing when it is free. If you pick another number, use it here, in `user:` and in `tmpfs:`.
 
    ```bash
    mkdir -p terraformingmars/db
-   sudo chown 100:65533 terraformingmars/db
+   sudo chown 65531:65531 terraformingmars/db
    ```
 
 2. Add the admin password to `.env`. Any long random string will do.
@@ -105,9 +107,16 @@ the root of its own hostname, for example `https://terraformingmars.example.com`
        image: terraformingmars:20261130-1a2b3c4   # built on the PC, brought in with docker load
        container_name: terraformingmars
        restart: unless-stopped
+       user: "65531:65531"                    # a number with no account on the host
+       read_only: true                        # the app writes only to /tmp and db
+       cap_drop:
+         - ALL
        security_opt:
          - no-new-privileges:true
+       tmpfs:
+         - /tmp:uid=65531,gid=65531,mode=0700,size=128m   # npm's log and Node's compile cache: in memory, emptied at every start
        environment:
+         - HOME=/tmp                          # user 65531 has no home folder; npm keeps its log under $HOME/.npm
          - NODE_ENV=production                # serves the compressed files, lets browsers cache
          - SERVER_ID=${TM_SERVER_ID}          # password of the admin page
          - COMPRESS_COMPLETED_GAMES_DAYS=1    # a finished game keeps only its final state
@@ -170,5 +179,8 @@ server until removed with `docker image rm`.
 
 - **Admin page:** `https://<hostname>/admin?serverId=<TM_SERVER_ID>`
 - **Backup:** all games are in `terraformingmars/db/game.db`. Stop the container, copy the file.
+- **Locked down:** the container's own files are read-only; the app writes only to `db` and `/tmp`.
+  If a new version stops with `EROFS` or `EACCES` in its log, it writes somewhere new: give that
+  path its own `tmpfs:` line.
 - **Games are never deleted** with this setup. See `MAX_GAME_DAYS` in `.env.sample` to change that.
 - **Other settings:** `.env.sample` in the project root lists every environment variable.
